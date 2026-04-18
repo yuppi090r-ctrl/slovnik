@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0f1115" />
+<title>Slovnik — немецкие слова</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ffb547'/><stop offset='1' stop-color='%23ff6b3d'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='-apple-system,Segoe UI,sans-serif' font-weight='800' font-size='38' fill='%23171a21'>S</text></svg>" />
+<link rel="apple-touch-icon" href="icons/icon-192.svg" />
+<link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Slovnik">
+    <span class="logo" aria-hidden="true">S</span>
+    <span class="brand-text">
+      <span class="brand-name">Slovnik</span>
+      <span class="brand-sub">DE · 279</span>
+    </span>
+  </a>
+
+  <nav class="modes" role="tablist" aria-label="Режим">
+    <button data-mode="cards" class="active" type="button" role="tab" aria-selected="true" aria-controls="view-cards">
+      <span class="mode-icon" aria-hidden="true">&#9632;</span>
+      <span class="mode-label">Карточки</span>
+    </button>
+    <button data-mode="list" type="button" role="tab" aria-selected="false" aria-controls="view-list">
+      <span class="mode-icon" aria-hidden="true">&#9776;</span>
+      <span class="mode-label">Список</span>
+    </button>
+    <button data-mode="quiz" type="button" role="tab" aria-selected="false" aria-controls="view-quiz">
+      <span class="mode-icon" aria-hidden="true">?</span>
+      <span class="mode-label">Квиз</span>
+    </button>
+  </nav>
+
+  <div class="settings">
+    <button class="settings-btn" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settingsPop" aria-label="Настройки">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div class="popover" id="settingsPop" role="dialog" aria-label="Настройки" hidden>
+      <div class="pop-title">Настройки</div>
+      <label class="toggle">
+        <input type="checkbox" id="shuffleToggle" />
+        <span class="tgl-track" aria-hidden="true"><span class="tgl-thumb"></span></span>
+        <span class="tgl-text">
+          <span class="tgl-label">Перемешать</span>
+          <span class="tgl-hint">случайный порядок</span>
+        </span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="hideTranslit" />
+        <span class="tgl-track" aria-hidden="true"><span class="tgl-thumb"></span></span>
+        <span class="tgl-text">
+          <span class="tgl-label">Спрятать транскрипцию</span>
+          <span class="tgl-hint">только слово и перевод</span>
+        </span>
+      </label>
+    </div>
+  </div>
+</header>
+
+<aside class="filters">
+  <div class="chip-scroll">
+    <div class="chip-row" id="categories" aria-label="Категории"></div>
+  </div>
+  <div class="meta-row">
+    <span class="count" id="count">—</span>
+  </div>
+</aside>
+
+<main id="main">
+
+  <!-- CARDS -->
+  <section id="view-cards" class="view" role="tabpanel" aria-labelledby="">
+    <div class="card-wrap">
+      <div class="card" id="card" tabindex="0" role="button" aria-pressed="false" aria-label="Карточка. Нажми, чтобы перевернуть">
+        <div class="face front">
+          <span class="cat" id="c-cat"></span>
+          <div class="word-wrap">
+            <div class="word" id="c-word">—</div>
+            <div class="ipa" id="c-ipa"></div>
+          </div>
+          <div class="hint">tap / space — перевернуть</div>
+        </div>
+        <div class="face back">
+          <span class="face-tag">перевод</span>
+          <div class="card-image" id="c-image" aria-hidden="true"></div>
+          <div class="translation" id="c-trans"></div>
+          <div class="back-ipa ipa" id="c-back-ipa"></div>
+          <div class="example">
+            <div class="ex-label">пример</div>
+            <div class="ex-de" id="c-ex"></div>
+            <div class="ex-ipa" id="c-ex-ipa"></div>
+            <div class="ex-ru" id="c-ex-ru"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button id="prev" aria-label="Назад" type="button">
+        <span aria-hidden="true">&larr;</span>
+        <span class="nav-text">Назад</span>
+      </button>
+      <div class="progress" aria-live="polite" aria-atomic="true">
+        <span id="pos">0</span>
+        <span class="slash">/</span>
+        <span id="total">0</span>
+      </div>
+      <button id="next" aria-label="Дальше" type="button">
+        <span class="nav-text">Дальше</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+    <div class="hotkeys" aria-hidden="true">
+      <kbd>Space</kbd> перевернуть <span class="dot">·</span>
+      <kbd>&rarr;</kbd> <kbd>&larr;</kbd> навигация <span class="dot">·</span>
+      <kbd>S</kbd> озвучить
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section id="view-list" class="view hidden" role="tabpanel">
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Слово, перевод, транскрипция…" autocomplete="off" />
+    </div>
+    <div id="list" class="list"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view hidden" role="tabpanel">
+    <div class="quiz">
+      <div class="quiz-head">
+        <div class="q-prompt" id="q-prompt">Загрузка…</div>
+        <div class="q-sub" id="q-sub"></div>
+      </div>
+      <div class="q-options" id="q-options"></div>
+      <div class="q-stats">
+        <span class="stat ok" id="q-ok">&#10003; 0</span>
+        <span class="stat err" id="q-err">&#10007; 0</span>
+        <button id="q-reset" type="button">Сбросить</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bot">
+  <span class="bot-l"><span id="bot-words">—</span> слов <span class="bot-dot">·</span> <span id="bot-cats">—</span> категорий</span>
+  <span class="bot-r">data: <code>words.json</code></span>
+</footer>
+
+<script src="app.js" type="module"></script>
+<script>
+// Settings popover — изолированный UI-хук, без зависимости от app.js
+(function () {
+  var btn = document.getElementById('settingsBtn');
+  var pop = document.getElementById('settingsPop');
+  if (!btn || !pop) return;
+  function focusable() {
+    return pop.querySelectorAll('input, button, [tabindex]:not([tabindex="-1"])');
+  }
+  function close() {
+    pop.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.focus();
+  }
+  function open() {
+    pop.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    var f = focusable();
+    if (f.length) f[0].focus();
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (pop.hidden) open(); else close();
+  });
+  document.addEventListener('click', function (e) {
+    if (pop.hidden) return;
+    if (e.target === btn || btn.contains(e.target)) return;
+    if (pop.contains(e.target)) return;
+    close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (pop.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      var f = focusable();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
