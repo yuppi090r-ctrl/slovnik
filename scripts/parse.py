@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "data-source.txt"
+SRC = ROOT / "data" / "source.txt"
 OUT = ROOT / "data" / "words.json"
 
 CATEGORY_RE = re.compile(

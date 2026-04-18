@@ -17,7 +17,7 @@ https://yuppi090r-ctrl.github.io/slovnik/ · репо `yuppi090r-ctrl/slovnik` �
 - `app.js` — один `state`, один `render()`, dispatch по режиму. Persistence в `localStorage['slovnik:v1']`
 - `sw.js` — precache статики + cache-first; `CACHE_NAME` бампается при релизах
 - `data/words.json` — источник истины для UI
-- `data-source.txt` + `scripts/parse.py` + `scripts/add_emojis.py` — регенерация JSON
+- `data/source.txt` + `scripts/parse.py` + `scripts/add_emojis.py` — регенерация JSON
 
 ## Критичные DOM-контракты
 
@@ -27,7 +27,7 @@ https://yuppi090r-ctrl.github.io/slovnik/ · репо `yuppi090r-ctrl/slovnik` �
 
 ## Как обновить слова
 
-1. Положи свежий список в `data-source.txt`
+1. Положи свежий список в `data/source.txt`
 2. `python3 scripts/parse.py` → перегенерит `data/words.json` (эмодзи слетают)
 3. `python3 scripts/add_emojis.py` → вернёт эмодзи по словарю; незнакомые слова получат `null` — допиши в `EMOJI_MAP`
 4. Бамп `CACHE_NAME` в `sw.js` (`slovnik-vN` → `vN+1`) чтобы PWA-клиенты получили новое
@@ -54,7 +54,7 @@ SW агрессивно кэширует в dev — для чистой пров
 ## Известные ограничения
 
 - 34 слова без примеров (короткие существительные, цвета, части тела) — это исходник, не баг
-- `data/words.json` дублирует `data-source.txt` — но words.json читает UI, а source читает парсер
+- `data/words.json` регенерируется из `data/source.txt` через парсер — не правь JSON напрямую, правь источник и перезапусти `parse.py` + `add_emojis.py`
 - SW precache cache-first: изменения подхватываются только при бампе `CACHE_NAME`. Для более мягкой стратегии нужен network-first на `words.json`
 
 ## Опыт роя

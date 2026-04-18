@@ -47,16 +47,16 @@ slovnik/
 ├── offline.html        # страница-заглушка
 ├── icons/              # SVG иконки PWA
 ├── data/
-│   └── words.json      # 279 слов с полями word/ipa/translation/example/emoji
-├── data-source.txt     # исходный текст (200+.txt)
+│   ├── source.txt      # исходный список (формат ниже)
+│   └── words.json      # сгенерированный UI-источник (word/ipa/translation/example/emoji)
 └── scripts/
-    ├── parse.py        # txt → words.json
-    └── add_emojis.py   # добавляет поле emoji
+    ├── parse.py        # source.txt → words.json
+    └── add_emojis.py   # добавляет поле emoji по словарю
 ```
 
 ## Обновление данных
 
-1. Замени `data-source.txt` новой версией списка (см. формат в файле)
+1. Замени `data/source.txt` новой версией списка (см. формат в файле)
 2. Перегенерируй JSON:
    ```bash
    python3 scripts/parse.py
@@ -67,7 +67,7 @@ slovnik/
 
 ## Формат источника
 
-`data-source.txt` парсится по регэкспу. Пример строки:
+`data/source.txt` парсится по регэкспу. Пример строки:
 
 ```
 1\. arbeiten \[а́рбайтен] — работать. Ich arbeite heute. \[их а́рбайтэ хо́йтэ] — Я работаю сегодня.
